@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo-method"
+version = "1.0.0"
+description = "Per-image encoder/decoder SM partitioning for OCR inference"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+[project.optional-dependencies]
+serving = [
+    "vllm==0.22.0",
+    "torch==2.11.0",
+    "transformers==5.9.0",
+    "cuda-python==13.3.1",
+    "cuda-bindings==13.3.1",
+    "numpy==2.3.5",
+    "Pillow==12.3.0",
+]
+test = ["pytest==9.2.0", "numpy==2.3.5"]
+
+[tool.setuptools]
+packages = ["echo_method"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["runtime", "calibration"]
